@@ -1,0 +1,27 @@
+name: Bug Report
+description: Create a report to help us improve Hydra Ops
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the information below.
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs
+      description: Please paste any relevant logs from Sentinel or the terminal output.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: OS (e.g. Windows/macOS), Python version, Model used (e.g. Gemini 1.5 Flash)
+    validations:
+      required: true

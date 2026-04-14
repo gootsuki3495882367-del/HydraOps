@@ -1,0 +1,10 @@
+requests
+litellm
+rich
+pyyaml
+python-dotenv
+watchdog
+types-PyYAML
+PyGithub
+streamlit
+pandas

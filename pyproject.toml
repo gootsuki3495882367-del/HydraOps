@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hydra-ops"
+version = "0.1.0"
+description = "Automated Zero-Touch DevOps Tool for Log Monitoring and LLM patches."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Hydra.Ops Team", email = "team@hydraops.example.com"},
+]
+dependencies = [
+    "litellm",
+    "rich",
+    "pyyaml",
+    "python-dotenv",
+    "watchdog",
+    "types-PyYAML",
+    "PyGithub",
+    "streamlit",
+    "pandas",
+    "requests",
+]
+
+[project.scripts]
+hydra-ops = "hydra_ops.cli:main"
+hydra = "hydra_ops.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/hydra-ops"
+Issues = "https://github.com/yourusername/hydra-ops/issues"
+
+[tool.setuptools]
+packages = ["hydra_ops", "hydra_ops.architect", "hydra_ops.dispatcher", "hydra_ops.healer", "hydra_ops.integrations", "hydra_ops.ops", "hydra_ops.sentinel", "hydra_ops.skills", "hydra_ops.utils", "hydra_ops.verifier"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+hydra_ops = ["assets/*"]
