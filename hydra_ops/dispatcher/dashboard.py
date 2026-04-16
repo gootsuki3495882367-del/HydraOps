@@ -309,16 +309,7 @@ def main():
                     st.rerun()
             else:
                 if st.button("⛔ TERMINATE SENTINEL", type="secondary", use_container_width=True):
-                    # Try to get PID to kill specific process
-                    try:
-                        with open(f"{os.path.abspath(log_file)}.lock", "r") as f:
-                            pid = f.read().strip()
-                        if os.name == 'nt': subprocess.run(f"taskkill /F /PID {pid}", shell=True)
-                        else: subprocess.run(f"kill -9 {pid}", shell=True)
-                    except: pass
-                    
-                    lock_file = f"{os.path.abspath(log_file)}.lock"
-                    if os.path.exists(lock_file): os.remove(lock_file)
+                    stop_sentinel_daemon(log_file)
                     st.warning("Sentinel service terminated.")
                     st.rerun()
 
