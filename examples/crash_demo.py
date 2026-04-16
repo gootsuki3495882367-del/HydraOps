@@ -13,8 +13,8 @@ def risky_operation():
     """A sample function that might crash."""
     print("Executing risky operation...")
     data = {"users": ["Alice", "Bob"]}
-    # BUG: Attempting to access an index that doesn't exist
-    index = 5
+    # Safe access: index within bounds
+    index = 0
     print(f"Accessing user at index {index}...")
     return data["users"][index]
 
