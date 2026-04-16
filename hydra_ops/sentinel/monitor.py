@@ -31,14 +31,10 @@ class SentinelMonitor:
         self._last_event_time = 0
         
         # 错误特征库 (增强正则匹配)
-        self.error_patterns = [
-            re.compile(r"error", re.IGNORECASE),
-            re.compile(r"exception", re.IGNORECASE),
-            re.compile(r"traceback", re.IGNORECASE),
-            re.compile(r"failed", re.IGNORECASE),
-            re.compile(r"critical", re.IGNORECASE),
-            re.compile(r"line \d+, in", re.IGNORECASE)
-        ]
+        self.error_pattern = re.compile(
+            r"error|exception|traceback|failed|critical|line \d+, in",
+            re.IGNORECASE
+        )
 
     def check_stale_lock(self):
         """检查并清除过期的锁定文件"""
@@ -80,7 +76,7 @@ class SentinelMonitor:
                 self._last_positions[path] = f.tell()
 
                 for line in new_lines:
-                    is_error_start = any(p.search(line) for p in self.error_patterns)
+                    is_error_start = bool(self.error_pattern.search(line))
                     
                     if is_error_start:
                         if self._capturing_error:
