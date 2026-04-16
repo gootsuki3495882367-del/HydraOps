@@ -47,7 +47,7 @@ class SentinelMonitor:
                 with open(self.lock_file, "r") as f:
                     old_pid = int(f.read().strip())
                 # 检查 PID 是否真的在运行 (Windows)
-                output = subprocess.check_output(f'tasklist /FI "PID eq {old_pid}"', shell=True).decode()
+                output = subprocess.check_output(["tasklist", "/FI", f"PID eq {old_pid}"], text=True)
                 if str(old_pid) not in output:
                     print(f"[Sentinel] Found stale lock for PID {old_pid}. Cleaning up...")
                     os.remove(self.lock_file)
